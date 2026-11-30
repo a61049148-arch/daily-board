@@ -339,3 +339,29 @@ alter table public.tasks add column if not exists guide_what  text not null defa
 alter table public.tasks add column if not exists guide_why   text not null default '';
 alter table public.tasks add column if not exists guide_steps text not null default '';
 alter table public.tasks add column if not exists guide_done  text not null default '';
+
+-- ---------- v1.5: Vision ----------
+-- Goals, income by month, wardrobe, scents, rules, photos and idea checks for the Vision page (lib/vision.js).
+-- kind says what a row is; data holds its fields. Built-in goals live in lib/vision-plan.js and rows are merged over them by id.
+-- Safe to run more than once.
+create table if not exists public.vision (
+  id          text not null,
+  user_id     uuid not null default public.db_owner() references auth.users(id) on delete cascade,
+  kind        text not null default '',
+  data        jsonb not null default '{}'::jsonb,
+  sort_order  bigint not null default public.db_now_ms(),
+  updated     timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  primary key (user_id, id)
+);
+alter table public.vision enable row level security;
+drop policy if exists "owner only" on public.vision;
+create policy "owner only" on public.vision for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+alter table public.vision replica identity full;
+drop trigger if exists vision_touch on public.vision;
+create trigger vision_touch before update on public.vision for each row execute function public.db_touch();
+do $$ begin
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'vision') then
+    alter publication supabase_realtime add table public.vision;
+  end if;
+end $$;

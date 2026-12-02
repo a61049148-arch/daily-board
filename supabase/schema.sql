@@ -340,6 +340,55 @@ alter table public.tasks add column if not exists guide_why   text not null defa
 alter table public.tasks add column if not exists guide_steps text not null default '';
 alter table public.tasks add column if not exists guide_done  text not null default '';
 
+-- ---------- Time log (where the day went) ----------
+-- One row per check-in: "just ate", "logging off", "back, had a meeting". Safe to run more than once.
+-- An entry runs from at_time until end_time, or until the next entry that day.
+-- kind: work, meeting, meal, break, workout, errand, personal, wasted, off, sleep.
+create table if not exists public.timelog (
+  id          text not null default public.db_new_id('l'),
+  user_id     uuid not null default public.db_owner() references auth.users(id) on delete cascade,
+  day         date not null default (now() at time zone 'America/Los_Angeles')::date,
+  at_time     text not null default to_char(now() at time zone 'America/Los_Angeles', 'HH24:MI'),  -- 'HH:MM' local
+  end_time    text not null default '',            -- 'HH:MM', or '' = until the next entry
+  kind        text not null default 'work' check (kind in ('work','meeting','meal','break','workout','errand','personal','wasted','off','sleep')),
+  area        text not null default '',            -- an area id, or ''
+  text        text not null default '',            -- what happened, in a few words
+  created     timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  primary key (user_id, id)
+);
+create index if not exists timelog_user_day on public.timelog (user_id, day desc, at_time);
+alter table public.timelog enable row level security;
+drop policy if exists "owner only" on public.timelog;
+create policy "owner only" on public.timelog for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+alter table public.timelog replica identity full;
+drop trigger if exists timelog_touch on public.timelog;
+create trigger timelog_touch before update on public.timelog for each row execute function public.db_touch();
+do $$ begin
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'timelog') then
+    alter publication supabase_realtime add table public.timelog;
+  end if;
+end $$;
+
+-- log_time: add or change a time log entry with an access token (for Claude sessions and tools outside the app).
+create or replace function public.log_time(tok text, entry jsonb) returns text
+language plpgsql security definer set search_path = public as $$
+declare uid uuid := public.token_owner(tok); lid text; k text := lower(coalesce(entry->>'kind', 'work'));
+begin
+  if uid is null then raise exception 'bad token' using errcode = '28000'; end if;
+  if k not in ('work','meeting','meal','break','workout','errand','personal','wasted','off','sleep') then k := 'work'; end if;
+  lid := coalesce(nullif(entry->>'id', ''), public.db_new_id('l'));
+  insert into public.timelog (id, user_id, day, at_time, end_time, kind, area, text)
+  values (lid, uid,
+    coalesce(nullif(entry->>'day', '')::date, (now() at time zone 'America/Los_Angeles')::date),
+    coalesce(nullif(entry->>'time', ''), to_char(now() at time zone 'America/Los_Angeles', 'HH24:MI')),
+    coalesce(entry->>'endTime', ''), k, left(coalesce(entry->>'area', ''), 40), left(coalesce(entry->>'text', ''), 500))
+  on conflict (user_id, id) do update set day = excluded.day, at_time = excluded.at_time, end_time = excluded.end_time,
+    kind = excluded.kind, area = excluded.area, text = excluded.text;
+  return lid;
+end $$;
+grant execute on function public.log_time(text, jsonb) to anon, authenticated;
+
 -- ---------- v1.5: Vision ----------
 -- Goals, income by month, wardrobe, scents, rules, photos and idea checks for the Vision page (lib/vision.js).
 -- kind says what a row is; data holds its fields. Built-in goals live in lib/vision-plan.js and rows are merged over them by id.

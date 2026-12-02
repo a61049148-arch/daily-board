@@ -1262,16 +1262,12 @@ button.ae-main:hover b{color:var(--accent)}
 .row:hover{background:var(--sunk)}
 .check{width:52px;height:56px;align-self:flex-start}
 .check i{width:22px;height:22px}
-.row.hi .check i{border-color:color-mix(in srgb,var(--accent) 70%,transparent);border-width:2px}
 .row-main{padding:12px 4px 12px 0;gap:4px}
 .row-title{font-size:15.5px;font-weight:500;line-height:1.3;color:var(--text)}
 .row.done .row-title{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 60%,transparent)}
 .row-meta{font-size:13px;gap:4px 12px;color:var(--muted)}
 .row-meta .m{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .row-meta .m>svg{width:13px;height:13px;flex:none;opacity:.85}
-.row-meta .m.late{color:var(--red);font-weight:600}
-.row-meta .m.late .late{font-weight:600}
-.row-meta .cl{margin:0;height:20px;padding:0 8px;font-size:12px}
 .row-meta .bell{margin-left:2px}
 .row-note{font-size:13px;color:var(--text2);opacity:.8;line-height:1.4}
 .row-go{flex:none;display:grid;place-items:center;width:22px;height:56px;align-self:flex-start;color:var(--muted);opacity:.45;transition:opacity .12s,transform .12s}
@@ -1281,7 +1277,6 @@ button.ae-main:hover b{color:var(--accent)}
 .add{min-height:52px;padding-left:14px}
 section.grp h2{font-size:15px;font-family:inherit;font-weight:600;letter-spacing:0;color:var(--text2);margin:0 2px 8px}
 section.grp h2 .n{font-size:13px;font-weight:500}
-section.grp.late h2{color:var(--red)}
 section.grp+section.grp{margin-top:-4px}
 @media (max-width:760px){
   .row{min-height:58px}
@@ -1310,6 +1305,8 @@ section.grp+section.grp{margin-top:-4px}
 .tk-check.on i{background:var(--accent);border-color:var(--accent)}
 .tk-check.on i::after{content:"";width:10px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translateY(-1px)}
 .sheet .tk-title{margin:0;font-family:var(--display);font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.tk-desc{margin:8px 22px 0 66px;font-size:15px;line-height:1.45;color:var(--text2)}
+@media (max-width:760px){.tk-desc{margin-left:60px;margin-right:18px}}
 .tk-status{display:flex;align-items:flex-start;gap:10px;margin:16px 22px 0;padding:11px 14px;border-radius:12px;font-size:14.5px;line-height:1.4}
 .tk-status svg{width:17px;height:17px;flex:none;margin-top:1px}
 .tk-status.late{background:color-mix(in srgb,var(--red) 10%,transparent);color:var(--red)}
@@ -1495,7 +1492,6 @@ section.grp+section.grp{margin-top:-4px}
 /* One accent: blue is for the main action only */
 .row .prio,.tk-v .prio{color:var(--muted)}
 .row .prio.p3,.tk-v .prio.p3{color:var(--text)}
-.row.hi .check i{border-color:var(--ring);border-width:1.5px}
 .cl.yes{background:var(--fill);color:var(--text)}
 .chip.on{background:var(--text);color:var(--bg)}
 .chip.on .dot{background:var(--bg)}
@@ -1515,6 +1511,8 @@ section.grp+section.grp{margin-top:-4px}
 .sheet.still,.overlay .sheet.still,.sheet.still .tk,.sheet.still .tk-guide{animation:none}
 .tfilter .chip[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 .tfilter .chip[aria-pressed="true"] b{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+/* rows: one quiet meta line, no pills (2 Dec) */
+.row-meta .cl,.row-meta .cl.yes{margin:0;height:auto;padding:0;background:none;border:0;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
 
 /* ---------- Vision (lib/vision.js) ---------- */
 .vb{gap:22px}

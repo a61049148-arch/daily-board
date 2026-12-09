@@ -388,3 +388,33 @@ begin
   return lid;
 end $$;
 grant execute on function public.log_time(text, jsonb) to anon, authenticated;
+
+-- ---------- Bills (what's paid for every month) ----------
+-- One row per bill or subscription. Safe to run more than once.
+-- amount: dollars, null = not known yet (the board shows "Check"). cycle: monthly, yearly, weekly.
+-- next_date: the next charge; the board rolls it forward by the cycle once it passes. active = false: stopped paying.
+create table if not exists public.bills (
+  id          text not null default public.db_new_id('b'),
+  user_id     uuid not null default public.db_owner() references auth.users(id) on delete cascade,
+  name        text not null default '',
+  amount      numeric(10,2),
+  cycle       text not null default 'monthly' check (cycle in ('monthly','yearly','weekly')),
+  next_date   date,
+  area        text not null default '',
+  note        text not null default '',
+  active      boolean not null default true,
+  created     timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  primary key (user_id, id)
+);
+alter table public.bills enable row level security;
+drop policy if exists "owner only" on public.bills;
+create policy "owner only" on public.bills for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+alter table public.bills replica identity full;
+drop trigger if exists bills_touch on public.bills;
+create trigger bills_touch before update on public.bills for each row execute function public.db_touch();
+do $$ begin
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'bills') then
+    alter publication supabase_realtime add table public.bills;
+  end if;
+end $$;

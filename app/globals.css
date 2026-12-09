@@ -1556,3 +1556,19 @@ section.grp+section.grp{margin-top:-4px}
   .tl-kinds .chip{flex:none}
   .tl-t{width:62px;font-size:13px}
 }
+/* ---------- Bills ---------- */
+.bi-add .tl-row{flex-wrap:wrap}
+.bi-add input[name=name]{flex:2 1 180px}
+.bi-add .bi-num{flex:0 1 96px;font-variant-numeric:tabular-nums}
+.bi-add select{font-size:16px;border:1px solid transparent;background:var(--sunk);border-radius:10px;padding:9px 10px;outline:none;color:var(--text)}
+.bi-it{width:100%;display:flex;align-items:center;gap:12px;padding:11px 14px;text-align:left}
+.bi-it:hover{background:var(--sunk)}
+.bi-it>svg{width:14px;height:14px;color:var(--muted);flex:none}
+.bi-amt{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bi-amt small{font-weight:500;font-size:12.5px;color:var(--muted);margin-left:1px}
+.bi-check{font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.bi-off .tl-txt,.bi-off .bi-amt{color:var(--muted)}
+@media (max-width:760px){
+  .bi-add input[name=name]{flex-basis:100%}
+  .bi-add .bi-num{flex:1 1 80px}
+}

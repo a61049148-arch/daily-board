@@ -1527,60 +1527,50 @@ section.grp+section.grp{margin-top:-4px}
   .bi-add .bi-num{flex:1 1 80px}
 }
 
-/* ---------- schedule: timeline (Dec 15, second pass) ----------
-   Type: three sizes only. 11 time, 13 meta, 15 title. 8px grid.
-   Color: neutral cards; area color only as the dot on the line and a done check;
-   blue marks the one thing happening now; red marks the current time when free. */
+/* ---------- schedule: timeline (Dec 15, third pass: no boxes) ----------
+   Three text sizes (11 time, 13 meta, 15 title), 8px grid. Items are plain rows on a hairline.
+   Area color only on the dot and the done check. The item happening now sits on a light fill
+   with a blue label; the current time is red when nothing is on. */
 .agenda{--sc-bg:var(--bg);--sc-x:56px}
 .rail .agenda{--sc-bg:var(--side)}
 ul.sc{list-style:none;margin:8px 0 0;padding:0;position:relative}
 ul.sc::before{content:"";position:absolute;left:calc(var(--sc-x) + 11.5px);top:16px;bottom:16px;width:1px;background:var(--line)}
 .sc-row,.sc-gap{display:grid;grid-template-columns:var(--sc-x) 24px minmax(0,1fr);position:relative}
-.sc-row+.sc-row,.sc-gap+.sc-row,.sc-row+.sc-gap{margin-top:8px}
-.sc-t{text-align:right;padding:13px 4px 0 0;font-size:11px;line-height:16px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
-.sc-t small{font-size:11px;margin-left:2px;font-weight:500;letter-spacing:0}
-.sc-dot{justify-self:center;margin-top:17px;width:8px;height:8px;border-radius:50%;background:var(--c,var(--muted));box-shadow:0 0 0 3px var(--sc-bg);position:relative;z-index:1}
+.sc-row+.sc-row,.sc-gap+.sc-row,.sc-row+.sc-gap{margin-top:4px}
+.sc-t{text-align:right;padding:10px 4px 0 0;font-size:11px;line-height:16px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc-t small{font-size:11px;margin-left:2px;font-weight:500}
+.sc-dot{justify-self:center;margin-top:14px;width:7px;height:7px;border-radius:50%;background:var(--c,var(--muted));box-shadow:0 0 0 3px var(--sc-bg);position:relative;z-index:1}
 .sc-row.ev .sc-dot{background:var(--sc-bg);box-shadow:0 0 0 3px var(--sc-bg),inset 0 0 0 1.5px var(--muted)}
-.sc-card{display:flex;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;transition:border-color .15s}
-.sc-row.ev .sc-card{background:transparent}
-.sc-row.soft .sc-card{border-style:dashed}
-.sc-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:11px 8px 11px 14px;text-align:left;border-radius:12px;cursor:pointer;color:var(--text)}
+.sc-card{display:flex;align-items:flex-start;border-radius:10px;margin-left:4px;transition:background .15s}
+.sc-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:8px 8px 8px 10px;text-align:left;border-radius:10px;cursor:pointer;color:var(--text)}
 .sc-body b{font-size:15px;line-height:20px;font-weight:500;letter-spacing:-.01em;overflow-wrap:anywhere}
-.sc-st{order:-1;font-size:13px;line-height:18px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
-.sc-meta{display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;color:var(--muted);min-width:0;font-variant-numeric:tabular-nums}
+.sc-st{order:-1;font-size:11px;line-height:16px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.sc-meta{display:flex;align-items:center;font-size:13px;line-height:18px;color:var(--muted);min-width:0;font-variant-numeric:tabular-nums}
 .sc-meta svg{display:none}
 .sc-meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sc-check{width:44px;height:42px;flex:none}
-.sc-check i{width:20px;height:20px;border:1.5px solid var(--ring)}
+.sc-check{width:40px;height:36px;flex:none}
+.sc-check i{width:18px;height:18px;border:1.5px solid var(--ring)}
 .sc-row.done .sc-check i{background:var(--c);border-color:var(--c)}
-.sc-row.done .sc-check i::after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+.sc-row.done .sc-check i::after{content:"";width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}
 .sc-row.done .sc-body b,.sc-row.is-past .sc-body b{color:var(--muted)}
 .sc-row.done .sc-body b{text-decoration:line-through;text-decoration-color:var(--line)}
 .sc-row.is-past .sc-dot{background:var(--sc-bg);box-shadow:0 0 0 3px var(--sc-bg),inset 0 0 0 1.5px var(--line)}
-.sc-row.is-past .sc-card{border-color:transparent;background:transparent}
-.sc-row.is-past .sc-body{padding-top:6px;padding-bottom:6px}
-.sc-row.is-past .sc-t{padding-top:8px}
-.sc-row.is-past .sc-dot{margin-top:12px}
-.sc-row.is-past .sc-check{height:32px}
-.sc-card:hover{border-color:var(--ring)}
-.sc-row.is-past .sc-card:hover{border-color:var(--line)}
-/* happening now: blue outline, blue label, a thin progress rule */
-.sc-row.is-now .sc-card{border:1.5px solid var(--accent);background:var(--card);overflow:hidden;position:relative}
+.sc-row.soft .sc-body b{font-weight:400}
+.sc-card:hover{background:color-mix(in srgb,var(--text) 4%,transparent)}
+.sc-row.is-now .sc-card{background:color-mix(in srgb,var(--text) 5%,transparent)}
 .sc-row.is-now .sc-st{color:var(--accent)}
 .sc-row.is-now .sc-body b{font-weight:600}
 .sc-row.is-now .sc-t{color:var(--text);font-weight:600}
-.sc-row.is-now .sc-dot{width:12px;height:12px;margin-top:15px;background:var(--sc-bg);box-shadow:0 0 0 3px var(--sc-bg),inset 0 0 0 2.5px var(--accent)}
-.sc-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:transparent}
-.sc-prog i{display:block;height:100%;background:var(--accent)}
-/* gaps, and the current time when nothing is on */
+.sc-row.is-now .sc-dot{background:var(--accent);box-shadow:0 0 0 3px var(--sc-bg)}
+.sc-prog{display:none}
 .sc-gap{align-items:center;min-height:24px}
 .sc-gap .sc-t{padding:0 4px 0 0}
-.sc-gap .sc-dot{margin-top:0;width:4px;height:4px;background:var(--line);box-shadow:none}
+.sc-gap .sc-dot{margin-top:0;width:3px;height:3px;background:var(--line);box-shadow:none}
 .sc-gt{padding-left:14px;font-size:13px;line-height:18px;color:var(--muted);font-variant-numeric:tabular-nums}
 .sc-gap.sc-now .sc-t{color:var(--red);font-weight:600}
-.sc-gap.sc-now .sc-dot{width:8px;height:8px;background:var(--red);box-shadow:0 0 0 3px var(--sc-bg)}
+.sc-gap.sc-now .sc-dot{width:7px;height:7px;background:var(--red);box-shadow:0 0 0 3px var(--sc-bg)}
 .sc-gap.sc-now .sc-gt{color:var(--text2)}
 .sc-gap.sc-now .sc-gt b{font-weight:600;color:var(--text)}
 .sc-row.swiping .sc-card{transform:translateX(var(--dx))}
 .now.is-live .nowtag{display:block;width:100%;color:var(--accent);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
-@media (max-width:760px){.agenda{padding:16px 12px 8px;--sc-bg:var(--card);--sc-x:52px} .agenda .sc-card{background:var(--sc-bg)}}
+@media (max-width:760px){.agenda{padding:16px 12px 8px;--sc-bg:var(--card);--sc-x:52px}}

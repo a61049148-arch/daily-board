@@ -1548,9 +1548,11 @@ ul.sc::before{content:"";position:absolute;left:calc(var(--sc-x) + 11.5px);top:1
 .sc-meta{display:flex;align-items:center;font-size:13px;line-height:18px;color:var(--muted);min-width:0;font-variant-numeric:tabular-nums}
 .sc-meta svg{display:none}
 .sc-meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sc-check{width:40px;height:36px;flex:none}
-.sc-check i{width:18px;height:18px;border:1.5px solid var(--ring)}
+.sc-row>.sc-check{justify-self:center;width:44px;height:36px;margin:0 -10px;padding:0;display:grid;place-items:center;align-self:start;position:relative;z-index:1}
+.sc-check i{width:18px;height:18px;border:1.5px solid var(--ring);background:var(--sc-bg);box-shadow:0 0 0 3px var(--sc-bg)}
+.sc-row.is-now .sc-check i{border-color:var(--accent);border-width:2px}
 .sc-row.done .sc-check i{background:var(--c);border-color:var(--c)}
+.sc-row.is-past:not(.done) .sc-check i{border-color:var(--line)}
 .sc-row.done .sc-check i::after{content:"";width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}
 .sc-row.done .sc-body b,.sc-row.is-past .sc-body b{color:var(--muted)}
 .sc-row.done .sc-body b{text-decoration:line-through;text-decoration-color:var(--line)}

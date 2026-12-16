@@ -30,20 +30,26 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#0b0b0c; --side:#161618; --card:#1c1c1e; --sunk:#232326; --text:#f5f5f7; --text2:#d1d1d6; --muted:#8e8e93;
-    --line:rgba(255,255,255,.09); --fill:rgba(120,120,128,.24);
-    --accent:#0a84ff; --red:#ff453a; --green:#30d158; --ink:#f5f5f7; --ev:#8e8e93;
-    --sh1:0 1px 2px rgba(0,0,0,.5); --sh2:0 1px 2px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.5); --sh3:0 24px 60px rgba(0,0,0,.7);
-    --a-baselab:#ff9f0a; --a-dg:#4d8bff; --a-truenorth:#8fadff; --a-personal:#ff375f;
+    --bg:#060607; --side:#0a0a0b; --card:#0e0e0f; --sunk:#131315; --text:#ffffff; --text2:#d8d8dc; --muted:#75757b;
+    --line:rgba(255,255,255,.07); --fill:#19191b;
+    --accent:#b6f53c; --on-accent:#060607; --red:#ff5a4e; --green:#b6f53c; --ink:#ffffff; --ev:#75757b;
+    --sh1:none; --sh2:0 14px 40px rgba(0,0,0,.6); --sh3:0 24px 60px rgba(0,0,0,.7);
+    --a-baselab:#b6f53c; --a-dg:#5aa8ff; --a-truenorth:#4fe3d2; --a-personal:#ff8a5c;
+    --font:Fustat,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+    --display:Fustat,-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+    --round:Fustat,ui-rounded,-apple-system,sans-serif;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0b0b0c; --side:#161618; --card:#1c1c1e; --sunk:#232326; --text:#f5f5f7; --text2:#d1d1d6; --muted:#8e8e93;
-  --line:rgba(255,255,255,.09); --fill:rgba(120,120,128,.24);
-  --accent:#0a84ff; --red:#ff453a; --green:#30d158; --ink:#f5f5f7; --ev:#8e8e93;
-  --sh1:0 1px 2px rgba(0,0,0,.5); --sh2:0 1px 2px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.5); --sh3:0 24px 60px rgba(0,0,0,.7);
-  --a-baselab:#ff9f0a; --a-dg:#4d8bff; --a-truenorth:#8fadff; --a-personal:#ff375f;
+  --bg:#060607; --side:#0a0a0b; --card:#0e0e0f; --sunk:#131315; --text:#ffffff; --text2:#d8d8dc; --muted:#75757b;
+  --line:rgba(255,255,255,.07); --fill:#19191b;
+  --accent:#b6f53c; --on-accent:#060607; --red:#ff5a4e; --green:#b6f53c; --ink:#ffffff; --ev:#75757b;
+  --sh1:none; --sh2:0 14px 40px rgba(0,0,0,.6); --sh3:0 24px 60px rgba(0,0,0,.7);
+  --a-baselab:#b6f53c; --a-dg:#5aa8ff; --a-truenorth:#4fe3d2; --a-personal:#ff8a5c;
+  --font:Fustat,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --display:Fustat,-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  --round:Fustat,ui-rounded,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -142,11 +148,11 @@ h2 .sp{flex:1}
 @keyframes breathe{50%{opacity:.45}}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;padding:7px 14px;border-radius:8px;font-weight:600;font-size:14px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--on-accent,#fff);padding:7px 14px;border-radius:8px;font-weight:600;font-size:14px;flex:none}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{filter:brightness(.92)}
 .btn svg{width:15px;height:15px}
-.btn.blue{background:var(--accent);color:#fff}
+.btn.blue{background:var(--accent);color:var(--on-accent,#fff)}
 .btn.ghost{background:none;color:var(--accent);padding-left:8px;padding-right:8px}
 .btn.ghost:hover{background:var(--fill);filter:none}
 .btn.danger{background:none;color:var(--red);padding-left:4px;padding-right:4px}
@@ -367,7 +373,7 @@ ul.list{list-style:none;margin:0;padding:0}
   .tab svg{width:25px;height:25px}
   .tab[aria-current="page"]{color:var(--accent)}
   .tab.today .tdn{position:absolute;top:13px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;font-family:var(--round)}
-  .tab.add{justify-self:center;align-self:center;width:50px;height:50px;min-height:0;border-radius:50%;background:var(--accent);color:#fff;justify-content:center;padding:0}
+  .tab.add{justify-self:center;align-self:center;width:50px;height:50px;min-height:0;border-radius:50%;background:var(--accent);color:var(--on-accent,#fff);justify-content:center;padding:0}
   .tab.add svg{width:24px;height:24px}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   .row{min-height:54px}
@@ -438,7 +444,7 @@ html,body{overscroll-behavior:none}
 .auth .btn{justify-content:center;padding:10px 14px}
 
 /* build log */
-.chip.on{background:var(--accent);color:#fff}
+.chip.on{background:var(--accent);color:var(--on-accent,#fff)}
 .chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
 .chip.on .dot{background:#fff}
 .logrow{margin-top:6px}
@@ -889,7 +895,7 @@ h1,h2{color:var(--text)}
 /* sidebar: neutral tiles and rows, accent only on the selected item */
 .tile .ic,.tiles .tile .ic{background:var(--fill);color:var(--text2)}
 .tile[aria-current="page"]{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 28%,var(--line))}
-.tile[aria-current="page"] .ic{background:var(--accent);color:#fff}
+.tile[aria-current="page"] .ic{background:var(--accent);color:var(--on-accent,#fff)}
 .tile[aria-current="page"] .n{color:var(--accent)}
 .arow[aria-current="page"]{background:var(--fill)}
 #hlist .ic.sq{background:var(--fill);color:var(--text2)}
@@ -965,7 +971,7 @@ h1,h2{color:var(--text)}
 .pk-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 11px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--text);background:var(--fill);text-decoration:none;white-space:nowrap}
 .pk-btn:hover{background:color-mix(in srgb,var(--text) 12%,transparent)}
 .pk-btn svg{width:14px;height:14px;color:var(--text2)}
-.pk-btn.primary{background:var(--accent);color:#fff}
+.pk-btn.primary{background:var(--accent);color:var(--on-accent,#fff)}
 .pk-btn.primary svg{color:#fff}
 .pk-btn.primary:hover{filter:brightness(1.07)}
 .peek .ok{color:var(--green)}
@@ -1175,7 +1181,7 @@ button.ae-main:hover b{color:var(--accent)}
 .now .title .cl{vertical-align:3px;margin-left:8px}
 .tfilter{display:flex;gap:6px;margin:4px 0 10px;flex-wrap:wrap}
 .tfilter .chip b{font-weight:600;color:var(--muted);margin-left:3px;font-variant-numeric:tabular-nums}
-.tfilter .chip[aria-pressed="true"]{background:var(--accent);color:#fff}
+.tfilter .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent,#fff)}
 .tfilter .chip[aria-pressed="true"] b{color:rgba(255,255,255,.8)}
 .pk-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 18px 0}
 .pk-pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;background:var(--fill);color:var(--text2)}
@@ -1193,7 +1199,7 @@ button.ae-main:hover b{color:var(--accent)}
 .pk-pbtn.main{background:var(--tint);color:var(--accent)}
 .pk-pbtn.main svg{color:var(--accent)}
 .pk-pbtn.main:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
-.pk-pbtn.done{background:var(--accent);color:#fff}
+.pk-pbtn.done{background:var(--accent);color:var(--on-accent,#fff)}
 .pk-pbtn.done svg{color:#fff}
 .pk-sec+.pk-acts,.pk-sec+.pk-next{margin-top:16px}
 @media (max-width:760px){
@@ -1576,3 +1582,31 @@ ul.sc::before{content:"";position:absolute;left:calc(var(--sc-x) + 11.5px);top:1
 .sc-row.swiping .sc-card{transform:translateX(var(--dx))}
 .now.is-live .nowtag{display:block;width:100%;color:var(--accent);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
 @media (max-width:760px){.agenda{padding:16px 12px 8px;--sc-bg:var(--card);--sc-x:52px}}
+
+/* ---------- dark look = the "Daily Board redesign concepts" app (Dec 15) ----------
+   Near-black page, #0e0e0f cards with a faint edge and 22px corners, Fustat, lime #b6f53c
+   for the one main action, area colors lime, blue, teal and orange. Dock-style tab bar. */
+:root[data-theme="dark"] body{font-weight:400;letter-spacing:0}
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2,:root[data-theme="dark"] .now .title{font-weight:500;letter-spacing:-.02em}
+:root[data-theme="dark"] .panel,:root[data-theme="dark"] .now,:root[data-theme="dark"] .acard,:root[data-theme="dark"] .tile,:root[data-theme="dark"] .planbar{border-radius:22px;border-color:rgba(255,255,255,.07);background:var(--card)}
+:root[data-theme="dark"] .now{padding:20px}
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] .btn.blue,:root[data-theme="dark"] .pk-btn.primary{border-radius:12px;font-weight:500}
+:root[data-theme="dark"] .btn.donebtn{height:44px;padding:0 18px}
+:root[data-theme="dark"] .pill{border-radius:12px;background:#19191b;border-color:rgba(255,255,255,.06)}
+:root[data-theme="dark"] .btn.ghost{color:var(--text2)}
+:root[data-theme="dark"] .rail{background:var(--side)}
+:root[data-theme="dark"] .rail .agenda{--sc-bg:var(--side)}
+:root[data-theme="dark"] .sc-row.is-now .sc-card{background:#141416}
+:root[data-theme="dark"] .day[aria-current="date"] .dn,:root[data-theme="dark"] .day.on .dn{background:var(--accent);color:var(--on-accent)}
+@media (max-width:760px){
+  :root[data-theme="dark"] .tabbar{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));height:70px;padding:0 10px;border-radius:35px;align-items:center;background:rgba(18,18,20,.82);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.09);box-shadow:0 14px 40px rgba(0,0,0,.6)}
+  :root[data-theme="dark"] .tab{justify-content:center;min-height:54px;padding:0;color:#6b6b71;font-weight:500}
+  :root[data-theme="dark"] .tab[aria-current="page"]{color:#fff}
+  :root[data-theme="dark"] .tab.add{width:56px;height:56px;background:var(--accent);color:var(--on-accent)}
+  :root[data-theme="dark"] .agenda{border-radius:22px;--sc-bg:var(--card)}
+  :root[data-theme="dark"] main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+}
+/* Fustat's tabular figures space out times ("9 : 30"); use its normal figures */
+:root[data-theme="dark"] *{font-variant-numeric:normal!important}
+:root[data-theme="dark"] .planbar{padding:18px 20px}
+:root[data-theme="dark"] .hq-btn:not(.ghost){color:var(--on-accent)!important}

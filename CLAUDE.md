@@ -28,6 +28,8 @@ Personal task app for one owner who runs four areas: Baselab (short-form video c
 - Demo: `/demo` (`components/Demo.jsx`, `lib/demo.js`) runs the board on in-memory sample data with no sign-in. Locally: `npm install`, `npm run demo`, open http://localhost:3000/demo.
 
 ## Design rules (the owner rejected gradient/glow "AI" looks)
+- **Dark is the default look** (owner, 15 Dec): the "Daily Board redesign concepts" canvas (https://claude.ai/artifact/Ti761ntYcsdgR8KPZ5343q). Page #060607, cards #0e0e0f with a faint edge and 22px corners, Fustat, lime #b6f53c for the main action with dark text (`--on-accent`), areas lime / blue #5aa8ff / teal #4fe3d2 / orange #ff8a5c, a floating dock as the phone tab bar. Overrides live at the end of `app/globals.css` under `:root[data-theme="dark"]`. Light stays as described below.
+- Schedule (15 Dec): plain rows on a hairline timeline, check circle on the line for tasks, only the item happening now on a fill; a timed task lasts its `estimateMin`.
 - Flat, Apple-like: white surfaces, hairline borders, system font, blue as the only button color.
 - Area colors appear only as small dots, checkmarks and logos. D&G and True North use their real app icons (in `AREAS[].logo`).
 - No emoji, no sparkle icons, no gradients, no glows.
